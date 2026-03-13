@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Tower — Vote for the Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0d12;
+      --surface: #16161d;
+      --text: #e8e6f0;
+      --muted: #8b8798;
+      --glow-1: #ff6b9d;
+      --glow-2: #c44dff;
+      --glow-3: #00d4aa;
+      --glow-4: #ffb347;
+      --glow-5: #5eb3f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle gradient background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(196, 77, 255, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(255, 107, 157, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 0% 80%, rgba(0, 212, 170, 0.08), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--glow-1) 40%, var(--glow-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .intro {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .show-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .show-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .show-card.voted {
+      border-width: 2px;
+      box-shadow: 0 0 24px rgba(196, 77, 255, 0.25);
+    }
+
+    .show-card[data-color="pink"] .show-bar { background: linear-gradient(90deg, var(--glow-1), #ff8fab); }
+    .show-card[data-color="purple"] .show-bar { background: linear-gradient(90deg, var(--glow-2), #a78bfa); }
+    .show-card[data-color="teal"] .show-bar { background: linear-gradient(90deg, var(--glow-3), #2dd4bf); }
+    .show-card[data-color="orange"] .show-bar { background: linear-gradient(90deg, var(--glow-4), #fb923c); }
+    .show-card[data-color="blue"] .show-bar { background: linear-gradient(90deg, var(--glow-5), #38bdf8); }
+
+    .show-bar {
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+
+    .show-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .show-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .show-card .vote-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 0.65rem 1rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .show-card:hover .vote-btn {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .show-card.voted .vote-btn {
+      background: linear-gradient(135deg, var(--glow-2), var(--glow-1));
+      color: #fff;
+    }
+
+    .vote-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .now-playing {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: rgba(196, 77, 255, 0.12);
+      border: 1px solid rgba(196, 77, 255, 0.3);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .now-playing strong { color: var(--glow-2); }
+
+    .status-block {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: rgba(196, 77, 255, 0.12);
+      border: 1px solid rgba(196, 77, 255, 0.3);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .status-block .status-line { margin: 0.25rem 0; }
+    .status-block .status-line:first-child { margin-top: 0; }
+    .status-block .status-line:last-child { margin-bottom: 0; }
+    .status-block strong { color: var(--glow-2); }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Light Tower</h1>
+      <p class="tagline">Colorful Light Tower Class</p>
+    </header>
+
+    <p class="intro">
+      Scan the QR code at the tower — your vote <strong>directly controls</strong> the lights. Highest votes win.
+    </p>
+
+    <div class="status-block" id="statusBlock" aria-live="polite">
+      <p class="status-line" id="statusRule">Winning vote is applied every 1 minute.</p>
+      <p class="status-line" id="statusPlaying">Now playing: —</p>
+      <p class="status-line" id="statusLeading">Leading: —</p>
+      <p class="status-line" id="statusCountdown">Next update in —</p>
+    </div>
+
+    <section class="shows-grid" aria-label="Vote for a show">
+      <article class="show-card" data-color="pink" data-show="aurora">
+        <div class="show-bar" aria-hidden="true"></div>
+        <h2 class="show-name">Aurora</h2>
+        <p class="show-desc">Soft waves of green and purple, like the northern lights.</p>
+        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
+        <p class="vote-count"><span class="count">0</span> votes</p>
+      </article>
+
+      <article class="show-card" data-color="purple" data-show="pulse">
+        <div class="show-bar" aria-hidden="true"></div>
+        <h2 class="show-name">Pulse</h2>
+        <p class="show-desc">Rhythmic beats of color that move up the tower.</p>
+        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
+        <p class="vote-count"><span class="count">0</span> votes</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>Light Tower Class — Vote for the next show</p>
+    </footer>
+  </div>
+
+  <script>
+    const SHOW_NAMES = { aurora: 'Aurora', pulse: 'Pulse' };
+    const cards = document.querySelectorAll('.show-card');
+    const counts = { aurora: 0, pulse: 0 };
+    let currentVote = null;
+    let nextApplyAt = null;   // Unix time (seconds) when next poll runs
+    let pollIntervalSec = 60;
+    const API_BASE = '';  // same origin when served by server.py; set to full URL if site hosted elsewhere
+
+    function api(path, options = {}) {
+      return fetch(API_BASE + path, { ...options, headers: { 'Content-Type': 'application/json', ...options.headers } });
+    }
+
+    function formatInterval(sec) {
+      if (sec <= 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateStatusDisplay() {
+      const ruleEl = document.getElementById('statusRule');
+      const playingEl = document.getElementById('statusPlaying');
+      const leadingEl = document.getElementById('statusLeading');
+      const countdownEl = document.getElementById('statusCountdown');
+      if (!ruleEl || !playingEl || !leadingEl || !countdownEl) return;
+
+      const intervalText = pollIntervalSec === 60 ? '1 minute' : pollIntervalSec + ' seconds';
+      ruleEl.textContent = 'Winning vote is applied every ' + intervalText + '.';
+
+      if (counts.aurora === 0 && counts.pulse === 0) {
+        playingEl.innerHTML = 'Now playing: —';
+        leadingEl.textContent = 'Leading: —';
+      } else {
+        const leader = getLocalWinner();
+        const leaderName = leader ? SHOW_NAMES[leader] : '—';
+        const leaderCount = leader ? counts[leader] : 0;
+        leadingEl.textContent = 'Leading: ' + leaderName + ' (' + leaderCount + ' votes)';
+        // "Now playing" comes from server (applied_winner) - we don't have it in syncFromServer yet, see below
+      }
+
+      if (nextApplyAt != null) {
+        const remaining = Math.max(0, Math.floor(nextApplyAt - Date.now() / 1000));
+        countdownEl.textContent = 'Next update in ' + formatInterval(remaining);
+        if (remaining <= 0) {
+          nextApplyAt = null;
+          api('/votes').then(function(r) { if (r.ok) return r.json(); }).then(function(data) { if (data) syncFromServer(data); });
+        }
+      } else {
+        countdownEl.textContent = 'Next update in —';
+      }
+    }
+
+    function setPlaying(playingId) {
+      const playingEl = document.getElementById('statusPlaying');
+      if (!playingEl) return;
+      if (playingId) playingEl.innerHTML = 'Now playing: <strong>' + (SHOW_NAMES[playingId] || playingId) + '</strong>';
+      else playingEl.innerHTML = 'Now playing: —';
+    }
+
+    function syncFromServer(data) {
+      if (data.votes) Object.assign(counts, data.votes);
+      if (data.next_apply_at != null) nextApplyAt = data.next_apply_at;
+      if (data.poll_interval_sec != null) pollIntervalSec = data.poll_interval_sec;
+      if (data.playing !== undefined) setPlaying(data.playing);
+      updateCounts();
+      updateStatusDisplay();
+    }
+
+    function updateCounts() {
+      cards.forEach(card => {
+        const showId = card.dataset.show;
+        const countEl = card.querySelector('.count');
+        if (countEl) countEl.textContent = counts[showId];
+      });
+    }
+
+    function setVoted(card) {
+      cards.forEach(c => c.classList.remove('voted'));
+      card.classList.add('voted');
+      const btn = card.querySelector('.vote-btn');
+      if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = '✓ You voted'; }
+    }
+
+    function clearVoted() {
+      cards.forEach(c => {
+        c.classList.remove('voted');
+        const btn = c.querySelector('.vote-btn');
+        if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Vote for this show'; }
+      });
+    }
+
+    async function onVote(showId, isUnvote) {
+      const path = isUnvote ? '/unvote' : '/vote';
+      try {
+        const r = await api(path, { method: 'POST', body: JSON.stringify({ show: showId }) });
+        if (r.ok) {
+          const data = await r.json();
+          syncFromServer(data);
+        }
+      } catch (e) {
+        if (!isUnvote) counts[showId]++;
+        if (isUnvote) counts[showId] = Math.max(0, counts[showId] - 1);
+        updateCounts();
+        updateStatusDisplay();
+      }
+    }
+
+    function getLocalWinner() {
+      let best = null, bestCount = -1;
+      for (const id of Object.keys(counts)) if (counts[id] > bestCount) { bestCount = counts[id]; best = id; }
+      return bestCount > 0 ? best : null;
+    }
+
+    cards.forEach(card => {
+      const showId = card.dataset.show;
+      card.addEventListener('click', async (e) => {
+        const target = e.target.closest('.show-card');
+        if (!target) return;
+        const isUnvote = currentVote === showId;
+        const previousVote = currentVote;
+        if (isUnvote) {
+          currentVote = null;
+          clearVoted();
+          await onVote(showId, true);
+        } else {
+          currentVote = showId;
+          setVoted(target);
+          if (previousVote) await onVote(previousVote, true);
+          await onVote(showId, false);
+        }
+      });
+    });
+
+    (async function load() {
+      try {
+        const r = await api('/votes');
+        if (r.ok) syncFromServer(await r.json());
+        else updateStatusDisplay();
+      } catch (_) {
+        updateStatusDisplay();
+      }
+    })();
+    updateCounts();
+    updateStatusDisplay();
+    setInterval(updateStatusDisplay, 1000);
+  </script>
+</body>
+</html>

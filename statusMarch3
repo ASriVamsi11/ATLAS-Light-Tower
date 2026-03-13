@@ -1,0 +1,178 @@
+### 1. Current status (March 3)
+
+- **Website UI** (`index.html`):
+  - Two shows: **Aurora** and **Pulse**.
+  - Shows live vote counts and a **“Now playing: …”** banner.
+  - Clicking a card casts (or removes) your vote; highest votes win.
+
+- **Backend** (`server.py`):
+  - Serves the website on **port 5001**.
+  - Stores votes in memory and tracks the current winner.
+  - Sends OSC messages like `/lighttower/aurora/1` or `/lighttower/pulse/2` when the winner changes.
+
+- **Bridge** (`osc_to_qlcplus.py`):
+  - Listens for those OSC messages on **UDP 7701**.
+  - Talks to **QLC+ Web API** (`qlcplus --web` on port 9999).
+  - Starts a QLC+ **function by ID** when a show wins.
+  - Right now you’ve configured **both Aurora and Pulse** to trigger the **same function** (e.g. function 0: “Light Tower R-G-B cycle slow”) as a proof‑of‑concept.
+
+- **End‑to‑end result**:
+  - Voting from your **phone** on `http://128.138.221.132:5001` successfully starts a show on the **tower**.  
+  - This is the “works right now” path.
+
+---
+
+### 2. User interface: what a student sees
+
+From a student’s point of view (no terminals, no QLC+ knowledge):
+
+- They open a URL (or scan a QR) pointing to something like:
+  - `http://128.138.221.132:5001`
+- They see:
+  - Page title: **Light Tower — Vote for the Show**
+  - Two cards: **Aurora** and **Pulse** with descriptions.
+  - A banner like:
+    - `No votes yet — vote to start a show.` or  
+    - `Now playing: Aurora` / `Now playing: Pulse`.
+- Interaction:
+  - Tap **“Vote for this show”** under a card.
+  - Button changes to **“✓ You voted”** and the card gets a glow.
+  - The vote count under that show increases.
+  - The “Now playing” banner updates to that show.
+  - If they tap the same show again, they unvote; if they tap the other show, their vote moves.
+
+They never see QLC+, the bridge, or the server; it just feels like “vote on a web page, tower changes.”
+
+---
+
+### 3. What must be running on the Linux machine (via VNC)
+
+All the “hard” stuff happens on the **Linux tower machine** (the one running QLC+). You can control it entirely via **VNC Viewer** from your laptop.
+
+On the Linux box, you need **three things running at the same time**:
+
+1. **QLC+ with web interface**
+   - In a VNC terminal:
+     ```bash
+     qlcplus --web
+     ```
+   - In the QLC+ GUI:
+     - Open your project (e.g. `ATLAS_Light_Tower_testcopy-userinterface.qxw`).
+     - Put QLC+ into **play mode** (green arrow → red stop button).
+
+2. **Bridge script** (`osc_to_qlcplus.py`)
+   - In another VNC terminal, in the `website` folder on Linux:
+     ```bash
+     cd ~/website
+     export QLC_FUNCTION_IDS=0,0   # both shows use QLC+ function 0 for now
+     python3 osc_to_qlcplus.py
+     ```
+   - This:
+     - Listens on **UDP 7701** for OSC from the vote server.
+     - Connects to **ws://127.0.0.1:9999/qlcplusWS** (QLC+ Web API).
+     - Calls `setFunctionStatus|<fid>|1` when Aurora or Pulse wins.
+
+3. **Vote server** (`server.py`)
+   - Either:
+     - **On the Linux machine** (simplest for “everything local”), or  
+     - **On your Mac**, pointing at the Linux machine.
+     current working set up on linux machine
+     1 In your VNC session on the Linux box:
+    Start QLC+ (with web enabled) and open your project:
+        qlcplus --web
+    Start the bridge (in a 2nd terminal). For your “use function 0 for both” setup:
+        cd ~/website   export QLC_FUNCTION_IDS=0,0   python3 osc_to_qlcplus.py
+    Start the vote server (in a 3rd terminal) and point it at the bridge on the same machine:
+        cd ~/website   export QLC_OSC_HOST=127.0.0.1   export QLC_OSC_PORT=7701   python3 server.py
+    On the Linux machine (in VNC), open a browser to:
+    http://localhost:5001
+    Click Aurora or Pulse.
+    You should see the vote count + “Now playing” update
+    The bridge terminal should print something like “QLC+ function 0 started…”
+    The tower should run the function
+    If this works, your core setup is good.
+    **see step 4 below  for testing on iphone**
+
+   - Current working setup (on your Mac):
+     ```bash
+     cd /Users/kaitlynsamuelian/ppl-2025/website
+     QLC_OSC_HOST=128.138.221.132 QLC_OSC_PORT=7701 python3 server.py
+     ```
+   - That:
+     - Serves the site on your Mac at **http://localhost:5001**.
+     - Sends OSC to the **Linux machine** at `128.138.221.132:7701`, where the bridge lives.
+
+> If you want “everything on Linux,” you can instead run `server.py` there with `QLC_OSC_HOST=127.0.0.1` and use `http://128.138.221.132:5001` directly—but the voting behavior is the same from the user’s perspective.
+
+---
+
+### 4. How people can vote / trigger shows
+
+**From your Mac (operator test):**
+
+1. Make sure QLC+, bridge, and server are running (as above).
+2. On your Mac, open **http://localhost:5001**.
+3. Vote for Aurora or Pulse.
+4. You should see:
+   - Website: “Now playing: …” and count updated.
+   - Mac terminal (`server.py`): `OSC sent: /lighttower/aurora/1 (aurora)` or `/pulse/2`.
+   - Linux terminal (`osc_to_qlcplus.py`): `QLC+ function 0 started (show index 0 or 1)`.
+   - Tower: the R‑G‑B cycle show runs.
+
+**From a phone or any student’s device:**
+
+1. The phone must be on a network that can reach the tower machine.
+   - Right now: same campus network / VLAN that reaches `128.138.221.132`.
+2. They open:
+   - `http://128.138.221.132:5001`  
+   or scan a QR code that encodes that URL.
+3. They tap Aurora or Pulse.
+   - Same chain: browser → `server.py` → OSC → `osc_to_qlcplus.py` → QLC+ → tower.
+
+From their point of view, it’s just a web page controlling the lights.
+
+---
+
+### 5. Operator checklist (what you actually have to do)
+
+**Before letting people vote:**
+
+1. **VNC into Linux** and start QLC+:
+   - `qlcplus --web`, open the ATLAS project, go to play mode.
+2. **Start the bridge:**
+   - `cd ~/website`
+   - `export QLC_FUNCTION_IDS=0,0`
+   - `python3 osc_to_qlcplus.py`
+3. **Start the vote server** (Mac or Linux, whichever you’re using right now).
+
+**During voting:**
+
+- Keep those three processes running.
+- Optionally watch the bridge/server terminals so you can see when votes come in and functions fire.
+
+**After you’re done:**
+
+- In each terminal, press **Ctrl+C** to stop:
+  - `osc_to_qlcplus.py`
+  - `server.py`
+  - You can close QLC+ or switch back to a non‑vote project if you want.
+
+---
+
+### 6. Anything else relevant / caveats
+
+- **Both buttons trigger the same show right now**:
+  - That’s intentional: you mapped both Aurora and Pulse to QLC+ function 0 (`QLC_FUNCTION_IDS=0,0`) to prove the full pipeline.
+  - Later, when you have separate Aurora and Pulse functions in QLC+, you’ll change that to something like `QLC_FUNCTION_IDS=5,7` so each vote triggers a different look.
+
+- **Network limits**:
+  - Phones must be on a network that can reach the tower machine and port 5001.
+  - If IT changes firewall rules or Wi‑Fi segmentation, you might need help from Wayne/IT or move to the tunnel/cloud options.
+
+- **Reliability**:
+  - This is “lab mode”: great for demos, labs, and events.
+  - For an always‑on public installation you might:
+    - Turn these into systemd services so they auto‑start.
+    - Or host the vote site in the cloud and just run a small poller next to QLC+.
+
+If you’d like, next step I can draft a **one‑page “Operator Guide”** in your own voice (for you or classmates) with just the commands you actually type and screenshots/steps you already took.
