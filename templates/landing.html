@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Tower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="landing-hero">
+      <header>
+        <h1>Light Tower</h1>
+        <p class="tagline">Your vote controls the lights</p>
+      </header>
+
+      <!-- Inline SVG: stylized light tower -->
+      <svg class="landing-image" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tower base -->
+        <rect x="75" y="140" width="50" height="40" rx="4" fill="#1e1e2a" stroke="rgba(196,77,255,0.4)" stroke-width="1.5"/>
+        <!-- Tower body -->
+        <rect x="82" y="60" width="36" height="80" rx="3" fill="#1e1e2a" stroke="rgba(196,77,255,0.4)" stroke-width="1.5"/>
+        <!-- Light dome -->
+        <path d="M80 60 Q100 20 120 60" fill="#1e1e2a" stroke="rgba(196,77,255,0.5)" stroke-width="1.5"/>
+        <!-- Glow rays -->
+        <line x1="100" y1="30" x2="100" y2="8" stroke="url(#ray1)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <line x1="75" y1="40" x2="58" y2="22" stroke="url(#ray2)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="125" y1="40" x2="142" y2="22" stroke="url(#ray3)" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="65" y1="55" x2="42" y2="48" stroke="url(#ray4)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <line x1="135" y1="55" x2="158" y2="48" stroke="url(#ray5)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <!-- Glow circle -->
+        <circle cx="100" cy="45" r="18" fill="url(#glow)" opacity="0.35"/>
+        <!-- Light windows -->
+        <rect x="90" y="75" width="8" height="8" rx="2" fill="rgba(255,107,157,0.5)"/>
+        <rect x="102" y="75" width="8" height="8" rx="2" fill="rgba(196,77,255,0.5)"/>
+        <rect x="90" y="90" width="8" height="8" rx="2" fill="rgba(0,212,170,0.5)"/>
+        <rect x="102" y="90" width="8" height="8" rx="2" fill="rgba(255,179,71,0.5)"/>
+        <rect x="90" y="105" width="8" height="8" rx="2" fill="rgba(94,179,246,0.5)"/>
+        <rect x="102" y="105" width="8" height="8" rx="2" fill="rgba(255,107,157,0.5)"/>
+        <!-- Ground line -->
+        <line x1="40" y1="180" x2="160" y2="180" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <!-- Gradients -->
+        <defs>
+          <radialGradient id="glow"><stop offset="0%" stop-color="#c44dff"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+          <linearGradient id="ray1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c44dff"/><stop offset="100%" stop-color="#ff6b9d"/></linearGradient>
+          <linearGradient id="ray2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff6b9d"/><stop offset="100%" stop-color="#ffb347"/></linearGradient>
+          <linearGradient id="ray3" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#5eb3f6"/></linearGradient>
+          <linearGradient id="ray4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffb347"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+          <linearGradient id="ray5" x1="1" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5eb3f6"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+        </defs>
+      </svg>
+
+      <p class="landing-question">How would you like to choose the show?</p>
+
+      <div class="landing-buttons">
+        <a href="/shows" class="landing-btn landing-btn--show">By Show</a>
+        <a href="/moods" class="landing-btn landing-btn--mood">By Mood</a>
+      </div>
+    </div>
+
+    <footer>
+      <p>Light Tower Class &mdash; Vote for the next show</p>
+    </footer>
+  </div>
+</body>
+</html>

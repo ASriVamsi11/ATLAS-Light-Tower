@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Tower &mdash; Vote by Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&#8592; Back</a>
+
+    <header>
+      <h1>Light Tower</h1>
+      <p class="tagline">Vote by Show</p>
+    </header>
+
+    <p class="intro">
+      Pick a show &mdash; your vote <strong>directly controls</strong> the lights. Highest votes win.
+    </p>
+
+    <div class="status-block" id="statusBlock" aria-live="polite">
+      <p class="status-line" id="statusRule">Winning vote is applied every 1 minute.</p>
+      <p class="status-line" id="statusPlaying">Now playing: &mdash;</p>
+      <p class="status-line" id="statusLeading">Leading: &mdash;</p>
+      <p class="status-line" id="statusCountdown">Next update in &mdash;</p>
+    </div>
+
+    <section class="shows-grid" aria-label="Vote for a show">
+      <article class="show-card" data-color="pink" data-show="aurora">
+        <div class="show-bar" aria-hidden="true"></div>
+        <h2 class="show-name">Aurora</h2>
+        <p class="show-desc">Soft waves of green and purple, like the northern lights.</p>
+        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
+        <p class="vote-count"><span class="count">0</span> votes</p>
+      </article>
+
+      <article class="show-card" data-color="purple" data-show="pulse">
+        <div class="show-bar" aria-hidden="true"></div>
+        <h2 class="show-name">Pulse</h2>
+        <p class="show-desc">Rhythmic beats of color that move up the tower.</p>
+        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
+        <p class="vote-count"><span class="count">0</span> votes</p>
+      </article>
+    </section>
+
+    <footer>
+      <p>Light Tower Class &mdash; Vote for the next show</p>
+    </footer>
+  </div>
+
+  <script>
+    const SHOW_NAMES = { aurora: 'Aurora', pulse: 'Pulse' };
+    const cards = document.querySelectorAll('.show-card');
+    const counts = { aurora: 0, pulse: 0 };
+    let currentVote = null;
+    let nextApplyAt = null;
+    let pollIntervalSec = 60;
+    const API_BASE = '';
+
+    function api(path, options = {}) {
+      return fetch(API_BASE + path, { ...options, headers: { 'Content-Type': 'application/json', ...options.headers } });
+    }
+
+    function formatInterval(sec) {
+      if (sec <= 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateStatusDisplay() {
+      const ruleEl = document.getElementById('statusRule');
+      const playingEl = document.getElementById('statusPlaying');
+      const leadingEl = document.getElementById('statusLeading');
+      const countdownEl = document.getElementById('statusCountdown');
+      if (!ruleEl || !playingEl || !leadingEl || !countdownEl) return;
+
+      const intervalText = pollIntervalSec === 60 ? '1 minute' : pollIntervalSec + ' seconds';
+      ruleEl.textContent = 'Winning vote is applied every ' + intervalText + '.';
+
+      if (counts.aurora === 0 && counts.pulse === 0) {
+        playingEl.innerHTML = 'Now playing: \u2014';
+        leadingEl.textContent = 'Leading: \u2014';
+      } else {
+        const leader = getLocalWinner();
+        const leaderName = leader ? SHOW_NAMES[leader] : '\u2014';
+        const leaderCount = leader ? counts[leader] : 0;
+        leadingEl.textContent = 'Leading: ' + leaderName + ' (' + leaderCount + ' votes)';
+      }
+
+      if (nextApplyAt != null) {
+        const remaining = Math.max(0, Math.floor(nextApplyAt - Date.now() / 1000));
+        countdownEl.textContent = 'Next update in ' + formatInterval(remaining);
+        if (remaining <= 0) {
+          nextApplyAt = null;
+          api('/votes').then(function(r) { if (r.ok) return r.json(); }).then(function(data) { if (data) syncFromServer(data); });
+        }
+      } else {
+        countdownEl.textContent = 'Next update in \u2014';
+      }
+    }
+
+    function setPlaying(playingId) {
+      const playingEl = document.getElementById('statusPlaying');
+      if (!playingEl) return;
+      if (playingId) playingEl.innerHTML = 'Now playing: <strong>' + (SHOW_NAMES[playingId] || playingId) + '</strong>';
+      else playingEl.innerHTML = 'Now playing: \u2014';
+    }
+
+    function syncFromServer(data) {
+      if (data.votes) Object.assign(counts, data.votes);
+      if (data.next_apply_at != null) nextApplyAt = data.next_apply_at;
+      if (data.poll_interval_sec != null) pollIntervalSec = data.poll_interval_sec;
+      if (data.playing !== undefined) setPlaying(data.playing);
+      updateCounts();
+      updateStatusDisplay();
+    }
+
+    function updateCounts() {
+      cards.forEach(card => {
+        const showId = card.dataset.show;
+        const countEl = card.querySelector('.count');
+        if (countEl) countEl.textContent = counts[showId];
+      });
+    }
+
+    function setVoted(card) {
+      cards.forEach(c => c.classList.remove('voted'));
+      card.classList.add('voted');
+      const btn = card.querySelector('.vote-btn');
+      if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = '\u2713 You voted'; }
+    }
+
+    function clearVoted() {
+      cards.forEach(c => {
+        c.classList.remove('voted');
+        const btn = c.querySelector('.vote-btn');
+        if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Vote for this show'; }
+      });
+    }
+
+    async function onVote(showId, isUnvote) {
+      const path = isUnvote ? '/unvote' : '/vote';
+      try {
+        const r = await api(path, { method: 'POST', body: JSON.stringify({ show: showId }) });
+        if (r.ok) {
+          const data = await r.json();
+          syncFromServer(data);
+        }
+      } catch (e) {
+        if (!isUnvote) counts[showId]++;
+        if (isUnvote) counts[showId] = Math.max(0, counts[showId] - 1);
+        updateCounts();
+        updateStatusDisplay();
+      }
+    }
+
+    function getLocalWinner() {
+      let best = null, bestCount = -1;
+      for (const id of Object.keys(counts)) if (counts[id] > bestCount) { bestCount = counts[id]; best = id; }
+      return bestCount > 0 ? best : null;
+    }
+
+    cards.forEach(card => {
+      const showId = card.dataset.show;
+      card.addEventListener('click', async (e) => {
+        const target = e.target.closest('.show-card');
+        if (!target) return;
+        const isUnvote = currentVote === showId;
+        const previousVote = currentVote;
+        if (isUnvote) {
+          currentVote = null;
+          clearVoted();
+          await onVote(showId, true);
+        } else {
+          currentVote = showId;
+          setVoted(target);
+          if (previousVote) await onVote(previousVote, true);
+          await onVote(showId, false);
+        }
+      });
+    });
+
+    (async function load() {
+      try {
+        const r = await api('/votes');
+        if (r.ok) syncFromServer(await r.json());
+        else updateStatusDisplay();
+      } catch (_) {
+        updateStatusDisplay();
+      }
+    })();
+    updateCounts();
+    updateStatusDisplay();
+    setInterval(updateStatusDisplay, 1000);
+  </script>
+</body>
+</html>

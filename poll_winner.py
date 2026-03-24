@@ -22,9 +22,8 @@ except ImportError:
     print("Install: pip install python-osc")
     sys.exit(1)
 
-# Must match server.py
-SHOW_IDS = ["aurora", "pulse"]
-SHOW_OSC_PATHS = ["/lighttower/aurora/1", "/lighttower/pulse/2"]
+from config import SHOWS, SHOW_IDS
+SHOW_OSC_PATHS = [SHOWS[s]["osc_path"] for s in SHOW_IDS]
 OSC_PORT = 7700
 
 

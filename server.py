@@ -15,8 +15,9 @@ Set POLL_INTERVAL_SEC=60 (default) or e.g. 30 for 30-second intervals.
 import os
 import threading
 import time
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, render_template, redirect
 from flask_cors import CORS
+from config import SHOWS, MOODS, SHOW_IDS
 
 try:
     from pythonosc import udp_client
@@ -28,10 +29,8 @@ OSC_HOST = os.environ.get("QLC_OSC_HOST", "127.0.0.1")  # QLC+ machine (this PC 
 OSC_PORT = int(os.environ.get("QLC_OSC_PORT", "7700"))   # QLC+ OSC input port (default Universe 1 = 7700)
 # How often to apply the top vote to the lights (seconds). Only the winner at each interval is sent.
 POLL_INTERVAL_SEC = int(os.environ.get("POLL_INTERVAL_SEC", "60"))
-# Start with 2 shows so we can use the 2 distinct QLC+ channel numbers (58000, 31026) without the script
-SHOW_IDS = ["aurora", "pulse"]  # Must match website data-show values
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__, static_folder="static", static_url_path="/static", template_folder="templates")
 CORS(app)
 
 # In-memory vote counts (reset on server restart)
@@ -60,13 +59,6 @@ def get_winner():
     return best if best_count > 0 else None
 
 
-# OSC paths for the 2 shows (Aurora → channel 58000, Pulse → channel 31026 in QLC+)
-SHOW_OSC_PATHS = [
-    "/lighttower/aurora/1",   # 0 -> Aurora (channel 58000)
-    "/lighttower/pulse/2",    # 1 -> Pulse  (channel 31026)
-]
-
-
 def send_osc_for_show(show_id: str):
     """
     Send OSC to QLC+ to start the given show.
@@ -75,8 +67,7 @@ def send_osc_for_show(show_id: str):
     if not osc_client:
         return
     try:
-        idx = SHOW_IDS.index(show_id)
-        path = SHOW_OSC_PATHS[idx]
+        path = SHOWS[show_id]["osc_path"]
         osc_client.send_message(path, 1.0)  # float 1.0 = "press" (some QLC+ setups need float not int)
         print(f"OSC sent: {path} ({show_id})")
     except Exception as e:
@@ -100,10 +91,29 @@ def _apply_winner_loop():
         next_apply_at = time.time() + POLL_INTERVAL_SEC
 
 
-@app.route("/")
-def index():
-    return send_from_directory(".", "index.html")
+# --- Page routes ---
 
+@app.route("/")
+def landing():
+    return render_template("landing.html")
+
+
+@app.route("/shows")
+def shows_page():
+    return render_template("shows.html")
+
+
+@app.route("/moods")
+def moods_page():
+    return render_template("moods.html")
+
+
+@app.route("/index.html")
+def old_index_redirect():
+    return redirect("/shows")
+
+
+# --- API routes ---
 
 def _votes_response():
     """JSON for /votes and for vote/unvote responses: votes, winner (leading), playing (on tower), countdown."""
@@ -143,6 +153,16 @@ def unvote():
 @app.route("/votes")
 def get_votes():
     return _votes_response()
+
+
+@app.route("/api/moods")
+def moods_config():
+    return jsonify({"moods": MOODS})
+
+
+@app.route("/api/shows")
+def shows_config():
+    return jsonify({"shows": SHOWS})
 
 
 if __name__ == "__main__":
