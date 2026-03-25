@@ -16,6 +16,24 @@ SHOWS = {
         "color": "purple",
         "osc_path": "/lighttower/pulse/2",
     },
+    "ocean": {
+        "name": "Ocean",
+        "description": "Deep blue waves crashing through flowing teal light.",
+        "color": "teal",
+        "osc_path": "/lighttower/ocean/3",
+    },
+    "sunset": {
+        "name": "Sunset",
+        "description": "Warm oranges, pinks, and golden hues washing over the tower.",
+        "color": "orange",
+        "osc_path": "/lighttower/sunset/4",
+    },
+    "strobe": {
+        "name": "Strobe",
+        "description": "High-energy strobing lights with bold color flashes.",
+        "color": "blue",
+        "osc_path": "/lighttower/strobe/5",
+    },
 }
 
 MOODS = {
@@ -38,21 +56,21 @@ MOODS = {
         "emoji": "\u2728",
         "description": "Gentle, flowing colors like a daydream.",
         "color": "purple",
-        "show_id": "aurora",
+        "show_id": "ocean",
     },
     "intense": {
         "label": "Intense",
         "emoji": "\U0001f525",
         "description": "Bold, powerful beats of light.",
         "color": "pink",
-        "show_id": "pulse",
+        "show_id": "strobe",
     },
     "joyful": {
         "label": "Joyful",
         "emoji": "\U0001f308",
         "description": "Bright, warm, uplifting patterns.",
         "color": "blue",
-        "show_id": "aurora",
+        "show_id": "sunset",
     },
 }
 

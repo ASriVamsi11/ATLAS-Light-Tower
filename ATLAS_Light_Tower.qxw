@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace" CurrentWindow="VirtualConsole">
+  <Creator>
+    <Name>Q Light Controller Plus</Name>
+    <Version>4.13.1</Version>
+    <Author>ATLAS Light Tower Generator</Author>
+  </Creator>
+  <Engine>
+    <InputOutputMap>
+      <Universe Name="Universe 1" ID="0">
+        <Output Plugin="None" Line="0"/>
+        <Input Plugin="None" Line="0"/>
+      </Universe>
+    </InputOutputMap>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>RGB</Mode>
+      <ID>0</ID>
+      <Name>Light Tower RGB</Name>
+      <Universe>0</Universe>
+      <Address>0</Address>
+      <Channels>3</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>5 Channel</Mode>
+      <ID>1</ID>
+      <Name>Shocker</Name>
+      <Universe>0</Universe>
+      <Address>3</Address>
+      <Channels>5</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>4 Channel</Mode>
+      <ID>2</ID>
+      <Name>Laser Power</Name>
+      <Universe>0</Universe>
+      <Address>8</Address>
+      <Channels>4</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>4 Channel</Mode>
+      <ID>3</ID>
+      <Name>Stage Laser Light</Name>
+      <Universe>0</Universe>
+      <Address>12</Address>
+      <Channels>4</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>IRGB</Mode>
+      <ID>4</ID>
+      <Name>Color Blast Gen5 #1</Name>
+      <Universe>0</Universe>
+      <Address>16</Address>
+      <Channels>4</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>IRGB</Mode>
+      <ID>5</ID>
+      <Name>Color Blast Gen5 #2</Name>
+      <Universe>0</Universe>
+      <Address>20</Address>
+      <Channels>4</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>16 Channel</Mode>
+      <ID>6</ID>
+      <Name>Matrix CMY 460 Beam</Name>
+      <Universe>0</Universe>
+      <Address>24</Address>
+      <Channels>16</Channels>
+    </Fixture>
+    <Fixture>
+      <Manufacturer>Generic</Manufacturer>
+      <Model>Generic</Model>
+      <Mode>RGB</Mode>
+      <ID>7</ID>
+      <Name>LED Strip 50 - Row 1</Name>
+      <Universe>0</Universe>
+      <Address>40</Address>
+      <Channels>3</Channels>
+    </Fixture>
+    <Function ID="0" Type="Scene" Name="Aurora - Green Wash">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,255,2,80</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,200,1,0,2,200,3,80</FixtureVal>
+      <FixtureVal ID="5">0,200,1,0,2,180,3,100</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,0,8,180,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,220,2,60</FixtureVal>
+    </Function>
+    <Function ID="1" Type="Scene" Name="Aurora - Purple Fade">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,180,1,0,2,255</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,220,1,160,2,0,3,220</FixtureVal>
+      <FixtureVal ID="5">0,220,1,140,2,0,3,200</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,200,7,0,8,160,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,150,1,0,2,200</FixtureVal>
+    </Function>
+    <Function ID="2" Type="Scene" Name="Aurora - Teal Shimmer">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,200,2,180</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,200,1,0,2,180,3,160</FixtureVal>
+      <FixtureVal ID="5">0,200,1,0,2,160,3,180</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,200,6,0,7,0,8,170,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,180,2,150</FixtureVal>
+    </Function>
+    <Function ID="3" Type="Scene" Name="Aurora - Green-Purple Mix">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,80,1,180,2,200</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,220,1,60,2,130,3,180</FixtureVal>
+      <FixtureVal ID="5">0,220,1,80,2,120,3,160</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,100,6,100,7,0,8,175,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,60,1,160,2,180</FixtureVal>
+    </Function>
+    <Function ID="4" Type="Chaser" Name="Aurora">
+      <Speed FadeIn="3000" FadeOut="3000" Duration="4000"/>
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="Default" FadeOut="Default" Duration="Common"/>
+      <Step Number="0" FadeIn="3000" Hold="4000" FadeOut="3000">0</Step>
+      <Step Number="1" FadeIn="3000" Hold="4000" FadeOut="3000">1</Step>
+      <Step Number="2" FadeIn="3000" Hold="4000" FadeOut="3000">2</Step>
+      <Step Number="3" FadeIn="3000" Hold="4000" FadeOut="3000">3</Step>
+    </Function>
+    <Function ID="5" Type="Scene" Name="Pulse - Red Beat">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,0,2,0</FixtureVal>
+      <FixtureVal ID="1">0,200,1,100,2,255,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,128,1,0,2,128,3,0</FixtureVal>
+      <FixtureVal ID="3">0,128,1,0,2,128,3,0</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,255,7,255,8,255,9,20,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,0,2,0</FixtureVal>
+    </Function>
+    <Function ID="6" Type="Scene" Name="Pulse - Blue Beat">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,0,2,255</FixtureVal>
+      <FixtureVal ID="1">0,200,1,80,2,0,3,0,4,255</FixtureVal>
+      <FixtureVal ID="2">0,128,1,30,2,128,3,128</FixtureVal>
+      <FixtureVal ID="3">0,128,1,30,2,128,3,128</FixtureVal>
+      <FixtureVal ID="4">0,255,1,0,2,0,3,255</FixtureVal>
+      <FixtureVal ID="5">0,255,1,0,2,0,3,255</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,255,6,0,7,255,8,255,9,20,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,0,2,255</FixtureVal>
+    </Function>
+    <Function ID="7" Type="Scene" Name="Pulse - Magenta Beat">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,0,2,200</FixtureVal>
+      <FixtureVal ID="1">0,200,1,60,2,255,3,0,4,200</FixtureVal>
+      <FixtureVal ID="2">0,128,1,60,2,140,3,64</FixtureVal>
+      <FixtureVal ID="3">0,128,1,60,2,140,3,64</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,0,3,200</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,0,3,200</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,255,8,255,9,20,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,0,2,200</FixtureVal>
+    </Function>
+    <Function ID="8" Type="Scene" Name="Pulse - Dim Rest">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,25,1,15,2,0</FixtureVal>
+      <FixtureVal ID="1">0,30,1,0,2,25,3,15,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,40,1,25,2,15,3,0</FixtureVal>
+      <FixtureVal ID="5">0,40,1,25,2,15,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,0,8,30,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,25,1,15,2,0</FixtureVal>
+    </Function>
+    <Function ID="9" Type="Chaser" Name="Pulse">
+      <Speed FadeIn="50" FadeOut="50" Duration="300"/>
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="Default" FadeOut="Default" Duration="Common"/>
+      <Step Number="0" FadeIn="50" Hold="300" FadeOut="50">5</Step>
+      <Step Number="1" FadeIn="50" Hold="300" FadeOut="50">6</Step>
+      <Step Number="2" FadeIn="50" Hold="300" FadeOut="50">7</Step>
+      <Step Number="3" FadeIn="50" Hold="300" FadeOut="50">8</Step>
+    </Function>
+    <Function ID="10" Type="Scene" Name="Ocean - Deep Blue">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,0,2,200</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,128,1,20,2,60,3,128</FixtureVal>
+      <FixtureVal ID="3">0,128,1,40,2,60,3,128</FixtureVal>
+      <FixtureVal ID="4">0,200,1,0,2,0,3,200</FixtureVal>
+      <FixtureVal ID="5">0,200,1,0,2,0,3,180</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,255,6,0,7,0,8,180,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,0,2,180</FixtureVal>
+    </Function>
+    <Function ID="11" Type="Scene" Name="Ocean - Teal Wave">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,180,2,160</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,128,1,30,2,50,3,100</FixtureVal>
+      <FixtureVal ID="3">0,128,1,50,2,50,3,100</FixtureVal>
+      <FixtureVal ID="4">0,200,1,0,2,180,3,160</FixtureVal>
+      <FixtureVal ID="5">0,200,1,0,2,160,3,180</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,200,6,0,7,100,8,170,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,160,2,140</FixtureVal>
+    </Function>
+    <Function ID="12" Type="Scene" Name="Ocean - Cyan Ripple">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,220,2,255</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,128,1,50,2,80,3,80</FixtureVal>
+      <FixtureVal ID="3">0,128,1,60,2,80,3,80</FixtureVal>
+      <FixtureVal ID="4">0,220,1,0,2,220,3,255</FixtureVal>
+      <FixtureVal ID="5">0,220,1,0,2,200,3,240</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,255,6,0,7,200,8,190,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,200,2,230</FixtureVal>
+    </Function>
+    <Function ID="13" Type="Scene" Name="Ocean - Blue-Green Mix">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,100,2,180</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,128,1,40,2,70,3,110</FixtureVal>
+      <FixtureVal ID="3">0,128,1,45,2,70,3,110</FixtureVal>
+      <FixtureVal ID="4">0,200,1,0,2,100,3,180</FixtureVal>
+      <FixtureVal ID="5">0,200,1,0,2,120,3,160</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,230,6,0,7,50,8,175,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,80,2,160</FixtureVal>
+    </Function>
+    <Function ID="14" Type="Chaser" Name="Ocean">
+      <Speed FadeIn="2500" FadeOut="2500" Duration="3000"/>
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="Default" FadeOut="Default" Duration="Common"/>
+      <Step Number="0" FadeIn="2500" Hold="3000" FadeOut="2500">10</Step>
+      <Step Number="1" FadeIn="2500" Hold="3000" FadeOut="2500">11</Step>
+      <Step Number="2" FadeIn="2500" Hold="3000" FadeOut="2500">12</Step>
+      <Step Number="3" FadeIn="2500" Hold="3000" FadeOut="2500">13</Step>
+    </Function>
+    <Function ID="15" Type="Scene" Name="Sunset - Warm Orange">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,120,2,0</FixtureVal>
+      <FixtureVal ID="1">0,120,1,0,2,255,3,100,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,120,3,0</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,100,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,255,8,200,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,100,2,0</FixtureVal>
+    </Function>
+    <Function ID="16" Type="Scene" Name="Sunset - Pink Glow">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,50,2,120</FixtureVal>
+      <FixtureVal ID="1">0,100,1,0,2,255,3,40,4,100</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,240,1,255,2,50,3,120</FixtureVal>
+      <FixtureVal ID="5">0,240,1,255,2,60,3,100</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,200,7,0,8,200,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,40,2,100</FixtureVal>
+    </Function>
+    <Function ID="17" Type="Scene" Name="Sunset - Golden Yellow">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,200,2,30</FixtureVal>
+      <FixtureVal ID="1">0,140,1,0,2,255,3,180,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,200,3,30</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,180,3,20</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,180,8,220,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,180,2,20</FixtureVal>
+    </Function>
+    <Function ID="18" Type="Scene" Name="Sunset - Amber Fade">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,200,1,80,2,0</FixtureVal>
+      <FixtureVal ID="1">0,80,1,0,2,200,3,60,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,220,1,200,2,80,3,0</FixtureVal>
+      <FixtureVal ID="5">0,220,1,180,2,70,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,50,7,255,8,180,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,180,1,60,2,0</FixtureVal>
+    </Function>
+    <Function ID="19" Type="Chaser" Name="Sunset">
+      <Speed FadeIn="2000" FadeOut="2000" Duration="3500"/>
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="Default" FadeOut="Default" Duration="Common"/>
+      <Step Number="0" FadeIn="2000" Hold="3500" FadeOut="2000">15</Step>
+      <Step Number="1" FadeIn="2000" Hold="3500" FadeOut="2000">16</Step>
+      <Step Number="2" FadeIn="2000" Hold="3500" FadeOut="2000">17</Step>
+      <Step Number="3" FadeIn="2000" Hold="3500" FadeOut="2000">18</Step>
+    </Function>
+    <Function ID="20" Type="Scene" Name="Strobe - White Flash">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,255,2,255</FixtureVal>
+      <FixtureVal ID="1">0,255,1,240,2,255,3,255,4,255</FixtureVal>
+      <FixtureVal ID="2">0,255,1,0,2,200,3,0</FixtureVal>
+      <FixtureVal ID="3">0,255,1,0,2,200,3,0</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,255,3,255</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,255,3,255</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,0,8,255,9,240,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,255,2,255</FixtureVal>
+    </Function>
+    <Function ID="21" Type="Scene" Name="Strobe - Blackout">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,0,2,0</FixtureVal>
+      <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="3">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="4">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="5">0,0,1,0,2,0,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,0,2,0</FixtureVal>
+    </Function>
+    <Function ID="22" Type="Scene" Name="Strobe - Red Flash">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,255,1,0,2,0</FixtureVal>
+      <FixtureVal ID="1">0,255,1,200,2,255,3,0,4,0</FixtureVal>
+      <FixtureVal ID="2">0,255,1,30,2,220,3,0</FixtureVal>
+      <FixtureVal ID="3">0,255,1,30,2,220,3,0</FixtureVal>
+      <FixtureVal ID="4">0,255,1,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="5">0,255,1,255,2,0,3,0</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,0,6,255,7,255,8,255,9,200,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,255,1,0,2,0</FixtureVal>
+    </Function>
+    <Function ID="23" Type="Scene" Name="Strobe - Blue Flash">
+      <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+      <FixtureVal ID="0">0,0,1,0,2,255</FixtureVal>
+      <FixtureVal ID="1">0,255,1,200,2,0,3,0,4,255</FixtureVal>
+      <FixtureVal ID="2">0,255,1,60,2,220,3,128</FixtureVal>
+      <FixtureVal ID="3">0,255,1,60,2,220,3,128</FixtureVal>
+      <FixtureVal ID="4">0,255,1,0,2,0,3,255</FixtureVal>
+      <FixtureVal ID="5">0,255,1,0,2,0,3,255</FixtureVal>
+      <FixtureVal ID="6">0,128,1,128,2,0,3,0,4,0,5,255,6,0,7,255,8,255,9,200,10,0,11,0,12,0,13,128,14,0,15,0</FixtureVal>
+      <FixtureVal ID="7">0,0,1,0,2,255</FixtureVal>
+    </Function>
+    <Function ID="24" Type="Chaser" Name="Strobe">
+      <Speed FadeIn="0" FadeOut="0" Duration="150"/>
+      <Direction>Forward</Direction>
+      <RunOrder>Loop</RunOrder>
+      <SpeedModes FadeIn="Default" FadeOut="Default" Duration="Common"/>
+      <Step Number="0" FadeIn="0" Hold="150" FadeOut="0">20</Step>
+      <Step Number="1" FadeIn="0" Hold="150" FadeOut="0">21</Step>
+      <Step Number="2" FadeIn="0" Hold="150" FadeOut="0">22</Step>
+      <Step Number="3" FadeIn="0" Hold="150" FadeOut="0">23</Step>
+    </Function>
+  </Engine>
+  <VirtualConsole>
+    <Properties>
+      <Size Width="800" Height="400"/>
+      <GrandMaster ChannelMode="Intensity" ValueMode="Reduce" SliderMode="Normal"/>
+    </Properties>
+    <Frame Caption="ATLAS Light Tower Shows">
+      <WindowState Visible="True" X="0" Y="0" Width="800" Height="400"/>
+      <Appearance>
+        <FrameStyle>Sunken</FrameStyle>
+        <ForegroundColor>Default</ForegroundColor>
+        <BackgroundColor>Default</BackgroundColor>
+      </Appearance>
+      <Button Caption="Aurora" ID="0" Icon="">
+        <WindowState Visible="True" X="10" Y="30" Width="130" Height="80"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>Default</ForegroundColor>
+          <BackgroundColor>#006644</BackgroundColor>
+        </Appearance>
+        <Function ID="4"/>
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Pulse" ID="1" Icon="">
+        <WindowState Visible="True" X="160" Y="30" Width="130" Height="80"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>Default</ForegroundColor>
+          <BackgroundColor>#880044</BackgroundColor>
+        </Appearance>
+        <Function ID="9"/>
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Ocean" ID="2" Icon="">
+        <WindowState Visible="True" X="310" Y="30" Width="130" Height="80"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>Default</ForegroundColor>
+          <BackgroundColor>#004488</BackgroundColor>
+        </Appearance>
+        <Function ID="14"/>
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Sunset" ID="3" Icon="">
+        <WindowState Visible="True" X="460" Y="30" Width="130" Height="80"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>Default</ForegroundColor>
+          <BackgroundColor>#884400</BackgroundColor>
+        </Appearance>
+        <Function ID="19"/>
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="Strobe" ID="4" Icon="">
+        <WindowState Visible="True" X="610" Y="30" Width="130" Height="80"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>Default</ForegroundColor>
+          <BackgroundColor>#444444</BackgroundColor>
+        </Appearance>
+        <Function ID="24"/>
+        <Action>Toggle</Action>
+        <Intensity Adjust="False">100</Intensity>
+      </Button>
+      <Button Caption="BLACKOUT" ID="5" Icon="">
+        <WindowState Visible="True" X="10" Y="130" Width="200" Height="60"/>
+        <Appearance>
+          <FrameStyle>None</FrameStyle>
+          <ForegroundColor>#FF0000</ForegroundColor>
+          <BackgroundColor>#111111</BackgroundColor>
+        </Appearance>
+        <Function ID="4294967295"/>
+        <Action>Blackout</Action>
+      </Button>
+    </Frame>
+  </VirtualConsole>
+</Workspace>

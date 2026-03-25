@@ -25,17 +25,20 @@ User (phone/browser)
 ```
 
 - **Landing page** (`/`) — Choose between voting by show or by mood
-- **By Show** (`/shows`) — Vote directly for a named light show (Aurora, Pulse)
+- **By Show** (`/shows`) — Vote directly for a named light show (Aurora, Pulse, Ocean, Sunset, Strobe)
 - **By Mood** (`/moods`) — Pick a mood (Calm, Energetic, Dreamy, Intense, Joyful) that maps to a show under the hood
 - Votes are tallied in real time on the UI; the actual lights update on a poll interval (default 60s)
 - Each user can only have one active vote at a time
 
 ## Available Shows
 
-| Show   | Description                                        |
-|--------|----------------------------------------------------|
+| Show   | Description                                              |
+|--------|----------------------------------------------------------|
 | Aurora | Soft waves of green and purple, like the northern lights |
-| Pulse  | Rhythmic beats of color that move up the tower     |
+| Pulse  | Rhythmic beats of color that move up the tower           |
+| Ocean  | Deep blue waves crashing through flowing teal light      |
+| Sunset | Warm oranges, pinks, and golden hues washing over the tower |
+| Strobe | High-energy strobing lights with bold color flashes      |
 
 ## Mood → Show Mapping
 
@@ -43,9 +46,9 @@ User (phone/browser)
 |-----------|---------|--------------------------------------|
 | Calm      | Aurora  | Slow, soothing waves of light        |
 | Energetic | Pulse   | Fast rhythmic pulses full of energy   |
-| Dreamy    | Aurora  | Gentle, flowing colors like a daydream|
-| Intense   | Pulse   | Bold, powerful beats of light         |
-| Joyful    | Aurora  | Bright, warm, uplifting patterns      |
+| Dreamy    | Ocean   | Gentle, flowing colors like a daydream|
+| Intense   | Strobe  | Bold, powerful beats of light         |
+| Joyful    | Sunset  | Bright, warm, uplifting patterns      |
 
 Shows and mood mappings are configured in `config.py`.
 
@@ -57,15 +60,17 @@ ATLAS-Light-Tower/
 ├── config.py              # Show definitions + mood-to-show mapping
 ├── osc_to_qlcplus.py      # OSC → QLC+ WebSocket bridge
 ├── poll_winner.py         # Cloud poller (optional, for remote deploys)
+├── generate_qxw.py        # QLC+ workspace generator script
+├── ATLAS_Light_Tower.qxw  # Ready-to-open QLC+ workspace (8 fixtures, 5 shows)
+├── QLC_SETUP_GUIDE.md     # Step-by-step guide for manual QLC+ setup
 ├── requirements.txt       # Python dependencies
 ├── templates/
 │   ├── landing.html       # Landing page
-│   ├── shows.html         # Vote by show
+│   ├── shows.html         # Vote by show (dynamic, loads from /api/shows)
 │   └── moods.html         # Vote by mood
 ├── static/
 │   └── styles.css         # Shared stylesheet
 ├── Dockerfile             # Container build
-├── Procfile               # PaaS deploy (Railway, Render, Heroku)
 └── index.html             # Legacy (redirects to /shows)
 ```
 
@@ -114,7 +119,7 @@ If you have QLC+ installed and want to control real lights:
 qlcplus --web
 
 # Terminal 2: Start the OSC → QLC+ bridge
-export QLC_FUNCTION_IDS=0,0
+export QLC_FUNCTION_IDS=4,9,14,19,24
 python osc_to_qlcplus.py
 
 # Terminal 3: Start the vote server pointing to the bridge
@@ -125,12 +130,25 @@ Bridge environment variables:
 
 | Variable           | Default       | Description                              |
 |--------------------|---------------|------------------------------------------|
-| `QLC_FUNCTION_IDS` | `0,0`         | Comma-separated QLC+ function IDs per show |
+| `QLC_FUNCTION_IDS` | `4,9,14,19,24`| Comma-separated QLC+ function IDs per show (Aurora, Pulse, Ocean, Sunset, Strobe) |
 | `QLC_WEB_HOST`     | `127.0.0.1`  | QLC+ Web API host                        |
 | `QLC_WEB_PORT`     | `9999`        | QLC+ Web API port                        |
 | `OSC_LISTEN_PORT`  | `7701`        | Port the bridge listens on for OSC       |
 
 Without QLC+, the app works fine for voting — OSC messages are simply skipped.
+
+### QLC+ Workspace
+
+A pre-built QLC+ workspace (`ATLAS_Light_Tower.qxw`) is included with 8 fixtures and 5 shows pre-configured. Open it directly in QLC+ v4.
+
+To regenerate or customize the workspace:
+
+```bash
+python generate_qxw.py                       # default output
+python generate_qxw.py -o custom_name.qxw    # custom filename
+```
+
+Edit the fixture list and scene values at the top of `generate_qxw.py` to match your hardware. See `QLC_SETUP_GUIDE.md` for a step-by-step manual setup guide.
 
 ## Running with Docker
 

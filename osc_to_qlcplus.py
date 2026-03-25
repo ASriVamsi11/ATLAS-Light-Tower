@@ -28,7 +28,7 @@ _IDS = os.environ.get("QLC_FUNCTION_IDS", "")
 if _IDS:
     FUNCTION_IDS = [int(x.strip()) for x in _IDS.split(",")]
 else:
-    FUNCTION_IDS = [0, 0, 0, 0, 0]  # Replace with your real function IDs
+    FUNCTION_IDS = [4, 9, 14, 19, 24]  # Default IDs matching ATLAS_Light_Tower.qxw
 
 QLC_WEB_HOST = os.environ.get("QLC_WEB_HOST", "127.0.0.1")
 QLC_WEB_PORT = int(os.environ.get("QLC_WEB_PORT", "9999"))

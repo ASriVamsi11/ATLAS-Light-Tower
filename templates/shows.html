@@ -31,22 +31,8 @@
       <p class="status-line" id="statusCountdown">Next update in &dash;</p>
     </div>
 
-    <section class="shows-grid" aria-label="Vote for a show">
-      <article class="show-card" data-color="pink" data-show="aurora">
-        <div class="show-bar" aria-hidden="true"></div>
-        <h2 class="show-name">Aurora</h2>
-        <p class="show-desc">Soft waves of green and purple, like the northern lights.</p>
-        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
-        <p class="vote-count"><span class="count">0</span> votes</p>
-      </article>
-
-      <article class="show-card" data-color="purple" data-show="pulse">
-        <div class="show-bar" aria-hidden="true"></div>
-        <h2 class="show-name">Pulse</h2>
-        <p class="show-desc">Rhythmic beats of color that move up the tower.</p>
-        <button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>
-        <p class="vote-count"><span class="count">0</span> votes</p>
-      </article>
+    <section class="shows-grid" id="showsGrid" aria-label="Vote for a show">
+      <!-- Show cards rendered by JS from /api/shows -->
     </section>
 
     <footer>
@@ -55,9 +41,8 @@
   </div>
 
   <script>
-    const SHOW_NAMES = { aurora: 'Aurora', pulse: 'Pulse' };
-    const cards = document.querySelectorAll('.show-card');
-    const counts = { aurora: 0, pulse: 0 };
+    const SHOW_NAMES = {};
+    const counts = {};
     let currentVote = null;
     let nextApplyAt = null;
     let pollIntervalSec = 60;
@@ -74,6 +59,14 @@
       return m + ':' + (s < 10 ? '0' : '') + s;
     }
 
+    function getLocalWinner() {
+      let best = null, bestCount = -1;
+      for (const id of Object.keys(counts)) {
+        if (counts[id] > bestCount) { bestCount = counts[id]; best = id; }
+      }
+      return bestCount > 0 ? best : null;
+    }
+
     function updateStatusDisplay() {
       const ruleEl = document.getElementById('statusRule');
       const playingEl = document.getElementById('statusPlaying');
@@ -84,12 +77,12 @@
       const intervalText = pollIntervalSec === 60 ? '1 minute' : pollIntervalSec + ' seconds';
       ruleEl.textContent = 'Winning vote is applied every ' + intervalText + '.';
 
-      if (counts.aurora === 0 && counts.pulse === 0) {
-        playingEl.innerHTML = 'Now playing: \u2014';
+      const allZero = Object.values(counts).every(c => c === 0);
+      if (allZero) {
         leadingEl.textContent = 'Leading: \u2014';
       } else {
         const leader = getLocalWinner();
-        const leaderName = leader ? SHOW_NAMES[leader] : '\u2014';
+        const leaderName = leader ? (SHOW_NAMES[leader] || leader) : '\u2014';
         const leaderCount = leader ? counts[leader] : 0;
         leadingEl.textContent = 'Leading: ' + leaderName + ' (' + leaderCount + ' votes)';
       }
@@ -99,7 +92,7 @@
         countdownEl.textContent = 'Next update in ' + formatInterval(remaining);
         if (remaining <= 0) {
           nextApplyAt = null;
-          api('/votes').then(function (r) { if (r.ok) return r.json(); }).then(function (data) { if (data) syncFromServer(data); });
+          api('/votes').then(r => { if (r.ok) return r.json(); }).then(data => { if (data) syncFromServer(data); });
         }
       } else {
         countdownEl.textContent = 'Next update in \u2014';
@@ -114,31 +107,37 @@
     }
 
     function syncFromServer(data) {
-      if (data.votes) Object.assign(counts, data.votes);
+      if (data.votes) {
+        for (const [k, v] of Object.entries(data.votes)) counts[k] = v;
+      }
       if (data.next_apply_at != null) nextApplyAt = data.next_apply_at;
       if (data.poll_interval_sec != null) pollIntervalSec = data.poll_interval_sec;
       if (data.playing !== undefined) setPlaying(data.playing);
-      updateCounts();
+      updateCardCounts();
       updateStatusDisplay();
     }
 
-    function updateCounts() {
-      cards.forEach(card => {
+    function updateCardCounts() {
+      document.querySelectorAll('.show-card').forEach(card => {
         const showId = card.dataset.show;
         const countEl = card.querySelector('.count');
-        if (countEl) countEl.textContent = counts[showId];
+        if (countEl && showId) countEl.textContent = counts[showId] || 0;
       });
     }
 
     function setVoted(card) {
-      cards.forEach(c => c.classList.remove('voted'));
+      document.querySelectorAll('.show-card').forEach(c => {
+        c.classList.remove('voted');
+        const btn = c.querySelector('.vote-btn');
+        if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Vote for this show'; }
+      });
       card.classList.add('voted');
       const btn = card.querySelector('.vote-btn');
       if (btn) { btn.setAttribute('aria-pressed', 'true'); btn.textContent = '\u2713 You voted'; }
     }
 
     function clearVoted() {
-      cards.forEach(c => {
+      document.querySelectorAll('.show-card').forEach(c => {
         c.classList.remove('voted');
         const btn = c.querySelector('.vote-btn');
         if (btn) { btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Vote for this show'; }
@@ -149,56 +148,74 @@
       const path = isUnvote ? '/unvote' : '/vote';
       try {
         const r = await api(path, { method: 'POST', body: JSON.stringify({ show: showId }) });
-        if (r.ok) {
-          const data = await r.json();
-          syncFromServer(data);
-        }
+        if (r.ok) syncFromServer(await r.json());
       } catch (e) {
-        if (!isUnvote) counts[showId]++;
-        if (isUnvote) counts[showId] = Math.max(0, counts[showId] - 1);
-        updateCounts();
+        if (!isUnvote) counts[showId] = (counts[showId] || 0) + 1;
+        if (isUnvote) counts[showId] = Math.max(0, (counts[showId] || 0) - 1);
+        updateCardCounts();
         updateStatusDisplay();
       }
     }
 
-    function getLocalWinner() {
-      let best = null, bestCount = -1;
-      for (const id of Object.keys(counts)) if (counts[id] > bestCount) { bestCount = counts[id]; best = id; }
-      return bestCount > 0 ? best : null;
+    function renderShows(shows) {
+      const grid = document.getElementById('showsGrid');
+      grid.innerHTML = '';
+      for (const [showId, show] of Object.entries(shows)) {
+        SHOW_NAMES[showId] = show.name;
+        counts[showId] = counts[showId] || 0;
+
+        const card = document.createElement('article');
+        card.className = 'show-card';
+        card.dataset.color = show.color;
+        card.dataset.show = showId;
+        card.innerHTML =
+          '<div class="show-bar" aria-hidden="true"></div>' +
+          '<h2 class="show-name">' + show.name + '</h2>' +
+          '<p class="show-desc">' + show.description + '</p>' +
+          '<button type="button" class="vote-btn" aria-pressed="false">Vote for this show</button>' +
+          '<p class="vote-count"><span class="count">' + (counts[showId] || 0) + '</span> votes</p>';
+
+        card.addEventListener('click', async () => {
+          const sid = card.dataset.show;
+          const isUnvote = currentVote === sid;
+          const previousVote = currentVote;
+
+          if (isUnvote) {
+            currentVote = null;
+            clearVoted();
+            await onVote(sid, true);
+          } else {
+            currentVote = sid;
+            setVoted(card);
+            if (previousVote) await onVote(previousVote, true);
+            await onVote(sid, false);
+          }
+        });
+
+        grid.appendChild(card);
+      }
     }
 
-    cards.forEach(card => {
-      const showId = card.dataset.show;
-      card.addEventListener('click', async (e) => {
-        const target = e.target.closest('.show-card');
-        if (!target) return;
-        const isUnvote = currentVote === showId;
-        const previousVote = currentVote;
-        if (isUnvote) {
-          currentVote = null;
-          clearVoted();
-          await onVote(showId, true);
-        } else {
-          currentVote = showId;
-          setVoted(target);
-          if (previousVote) await onVote(previousVote, true);
-          await onVote(showId, false);
-        }
-      });
-    });
-
-    (async function load() {
+    (async function init() {
       try {
-        const r = await api('/votes');
-        if (r.ok) syncFromServer(await r.json());
-        else updateStatusDisplay();
+        const [showsRes, votesRes] = await Promise.all([
+          api('/api/shows'),
+          api('/votes'),
+        ]);
+
+        if (showsRes.ok) {
+          const showsData = await showsRes.json();
+          renderShows(showsData.shows);
+        }
+
+        if (votesRes.ok) syncFromServer(await votesRes.json());
       } catch (_) {
         updateStatusDisplay();
       }
+
+      updateStatusDisplay();
+      setInterval(updateStatusDisplay, 1000);
     })();
-    updateCounts();
-    updateStatusDisplay();
-    setInterval(updateStatusDisplay, 1000);
   </script>
 </body>
 
